@@ -83,7 +83,7 @@
     3D intraoral STL viewer · CBCT/DICOM MPR, OPG &amp; GPU 3D volume raymarching · Orthodontics (Bolton &amp; arch discrepancy) ·
     Kabsch + Trimmed ICP · Crown segmentation · Chairside outcome simulator · 2D Cephalometry ·
     9-view clinical photography · Encrypted local patient vault.</p>
-    <div><span class="badge" data-i18n="badge">v0.1.6-preview — Public Preview</span></div>
+    <div><span class="badge" data-i18n="badge">v0.1.7-preview — Public Preview</span></div>
     <div class="cta">
       <a class="btn primary" href="https://github.com/DrParraLabs/OrthoCraft" data-i18n="cta_github">View on GitHub</a>
       <a class="btn ghost" href="https://github.com/sponsors/Croxz3669" data-i18n="cta_sponsor">♥ Sponsor the project</a>
@@ -111,7 +111,8 @@
     <div class="grid">
       <div class="card"><h3 data-i18n="f1t">🦷 3D intraoral models</h3><p data-i18n="f1">Drag-and-drop binary/ASCII STL loading with vertex welding and automatic Y-Up/Z-Up detection, native wgpu rendering (Metal / Vulkan / DX12) that orbits 1.4M+ triangle scans smoothly, 3D caliper, distance heatmaps, and date-separated storage so earlier scans are never overwritten.</p></div>
       <div class="card"><h3 data-i18n="f2t">📐 Orthodontic analysis</h3><p data-i18n="f2">Bolton anterior &amp; overall, arch-length discrepancy and transverse widths, an editable arch perimeter curve with draggable control points, and configurable clinical criteria (intermolar width, missing-tooth policy) — every default traced to its primary publication in <i>evidence.rs</i>.</p></div>
-      <div class="card"><h3 data-i18n="f9t">🖥️ CBCT / DICOM viewer</h3><p data-i18n="f9">Mono/multi-frame .dcm files and full DICOM series folders: synchronized 4-quadrant MPR (axial, coronal, sagittal, curved panoramic OPG), 60 fps GPU 3D volume raymarching with 7 modes and Clip Box slicing, perpendicular cross-sections, airway volume analysis, 2D ruler/angle in real mm, and STL+CBCT ICP alignment.</p></div>
+      <div class="card"><h3 data-i18n="f9t">🖥️ CBCT / DICOM viewer</h3><p data-i18n="f9">Mono/multi-frame .dcm files and full DICOM series folders: synchronized 4-quadrant MPR (axial, coronal, sagittal, curved panoramic OPG), 60 fps GPU 3D volume raymarching with 7 modes and Clip Box slicing, perpendicular cross-sections, airway volume analysis, 2D ruler/angle in real mm, and STL+CBCT ICP alignment. A DICOM root folder on an external drive can be configured once — visits store only a portable relative reference, keeping the encrypted vault compact.</p></div>
+      <div class="card"><h3 data-i18n="f10t">🧪 Dataset &amp; research tools</h3><p data-i18n="f10">Anonymous M–D dataset export (normalized 512-point crown clouds with zero patient metadata), a standalone browser labeler for rapid batch STL annotation, and a Colab notebook to train MiniPointNetMD ONNX models.</p></div>
       <div class="card"><h3 data-i18n="f3t">🔗 Registration</h3><p data-i18n="f3">Kabsch + Trimmed ICP alignment of scans with millimetre distance heatmaps (0&nbsp;mm blue → red max) — including date-to-date comparison of the same arch (Before vs After).</p></div>
       <div class="card"><h3 data-i18n="f4t">👑 Crown segmentation &amp; simulator</h3><p data-i18n="f4">Local ONNX iMeshSegNet (17 FDI classes) with an FDI correction brush, plus a chairside outcome simulator — Ovoid, Square or Triangular arch forms with optional 3D crown+root template matching (University of Dundee CC-BY atlas) — that animates Before (0%) ↔ After (100%).</p></div>
       <div class="card"><h3 data-i18n="f5t">🩻 2D cephalometry</h3><p data-i18n="f5">In-memory viewer for lateral cephalograms, panoramic and PA radiographs. Steiner, Ricketts, Björk–Jarabak and palatal/soft-tissue panels with Chilean-Latin norms (Wang et al. 2023) next to classical ones. Optional 1-click CEPHA29 auto-tracing. Markdown &amp; PDF export.</p></div>
@@ -123,7 +124,13 @@
 
   <section id="start">
     <h2 data-i18n="start_h">Get started</h2>
-    <p class="sub" data-i18n="start_sub">v0.1.6-preview is source-available: building from source avoids the Gatekeeper / SmartScreen warnings that unsigned binaries trigger. Actively tested on macOS (Apple Silicon, Metal); Windows and Linux builds are verified in GitHub Actions CI. It uses the pinned Rust toolchain (1.101.0, selected automatically via <code>rust-toolchain.toml</code>).</p>
+    <p class="sub" data-i18n="start_sub">v0.1.7-preview is source-available: building from source avoids the Gatekeeper / SmartScreen warnings that unsigned binaries trigger. Actively tested on macOS (Apple Silicon, Metal); Windows and Linux builds are verified in GitHub Actions CI. It uses the pinned Rust toolchain (1.101.0, selected automatically via <code>rust-toolchain.toml</code>).</p>
+    <p class="sub" data-i18n="start_one">One command installs everything — Rust, dependencies, the release build and the native app launcher — and later updates are 1 click inside the app via the “Actualizar” button:</p>
+    <pre><code># macOS &amp; Linux
+curl -fsSL https://orthocraft.drparra.app/install.sh | bash
+
+# Windows (PowerShell)
+irm https://orthocraft.drparra.app/install.ps1 | iex</code></pre>
     <pre><code># Desktop application (use --release for 1M+ triangle STLs)
 cargo run --release --bin OrthoCraft
 
@@ -160,7 +167,7 @@ cargo test --workspace</code></pre>
       <li><span class="done">✓</span> <b>Phase 2B</b> — <span data-i18n="r2b">Chairside outcome simulator, 9-view clinical photography, zero-knowledge encrypted vault, headless CLI &amp; MCP server</span></li>
       <li><span class="done">✓</span> <b>Phase 3A</b> — <span data-i18n="r3a">3D-printable model bases, date-separated STLs &amp; longitudinal ICP, configurable clinical policies, M–D dataset labeler &amp; Colab training notebook</span></li>
       <li><span class="done">✓</span> <b>Phase 3B</b> — <span data-i18n="r3b">Native CBCT/DICOM viewer: MPR, curved panoramic OPG, 60 fps GPU 3D volume raymarching (7 modes), cross-sections, airway analysis, STL+CBCT ICP</span></li>
-      <li><span class="todo">→</span> <b>Phase 4</b> — <span data-i18n="r4">CBCT reference-path persistence in visits, interactive visual STL+CBCT overlay, staged aligner STL export, automated facial/background AI photo alignment, Q3DC 3D cephalometry</span></li>
+      <li><span class="todo">→</span> <b>Phase 4</b> — <span data-i18n="r4">CBCT reference path persistence in visits, interactive visual STL+CBCT overlay in 3D, staged aligner STL export, automated facial/background AI photo alignment, Q3DC 3D cephalometry</span></li>
     </ul>
   </section>
 
@@ -187,7 +194,7 @@ var I18N = {
     title: "OrthoCraft — Ortodoncia digital local primero, en Rust",
     nav_features: "Funciones", nav_start: "Cómo empezar", nav_models: "Modelos IA", nav_roadmap: "Hoja de ruta",
     lead: "Suite de ortodoncia digital local primero para escritorio, CLI y MCP, escrita en Rust. Visor 3D de STL intraorales · CBCT/DICOM con MPR, OPG y raymarching volumétrico 3D por GPU · Ortodoncia (Bolton y discrepancia de arco) · Kabsch + ICP recortado · Segmentación de coronas · Simulador de resultados en sillón · Cefalometría 2D · Fotografía clínica de 9 vistas · Bóveda de pacientes cifrada local.",
-    badge: "v0.1.6-preview — Vista previa pública",
+    badge: "v0.1.7-preview — Vista previa pública",
     cta_github: "Ver en GitHub", cta_sponsor: "♥ Apoyar el proyecto",
     disclaimer: "<strong>⚠ Aviso médico — no es un dispositivo médico.</strong> OrthoCraft no tiene marca CE, FDA 510(k), registro ISP ni ninguna otra autorización regulatoria. Se ofrece estrictamente para investigación, educación y uso no comercial bajo la licencia PolyForm Noncommercial 1.0.0. No lo uses para diagnóstico clínico, planificación de tratamiento ni decisiones de atención de pacientes.",
     p1t: "100% local", p1: "Corre por completo en tu máquina: sin subidas a la nube y sin telemetría. En modo Análisis Rápido todo queda en memoria y no se escribe nada al disco; los datos de los pacientes nunca salen de este computador.",
@@ -197,14 +204,16 @@ var I18N = {
     feat_h: "Funciones", feat_sub: "Ocho módulos, una sola aplicación local.",
     f1t: "🦷 Modelos intraorales 3D", f1: "Carga de STL binario/ASCII por arrastre, con soldadura de vértices y detección automática Y-Up/Z-Up, render nativo wgpu (Metal / Vulkan / DX12) que orbita escaneos de más de 1,4 M de triángulos con fluidez, calibre 3D, mapas de calor de distancias y guardado separado por fecha para nunca sobrescribir escaneos anteriores.",
     f2t: "📐 Análisis ortodóncico", f2: "Bolton anterior y total, discrepancia de arco y anchos transversales, curva de perímetro de arco editable con puntos de control arrastrables y criterios clínicos configurables (ancho intermolar, política de dientes ausentes): cada valor por defecto trazado a su publicación primaria en <i>evidence.rs</i>.",
-    f9t: "🖥️ Visor CBCT / DICOM", f9: "Archivos .dcm mono/multi-frame y carpetas de series DICOM completas: MPR sincronizado en 4 cuadrantes (axial, coronal, sagital y panorámica curva OPG), raymarching volumétrico 3D por GPU a 60 fps con 7 modos y corte Clip Box, secciones transversales perpendiculares, análisis de volumen de vía aérea, regla 2D y ángulos en mm reales, y alineación ICP STL+CBCT.",
+    f9t: "🖥️ Visor CBCT / DICOM", f9: "Archivos .dcm mono/multi-frame y carpetas de series DICOM completas: MPR sincronizado en 4 cuadrantes (axial, coronal, sagital y panorámica curva OPG), raymarching volumétrico 3D por GPU a 60 fps con 7 modos y corte Clip Box, secciones transversales perpendiculares, análisis de volumen de vía aérea, regla 2D y ángulos en mm reales, y alineación ICP STL+CBCT. Se puede configurar una carpeta raíz DICOM en un disco externo: las visitas guardan solo una referencia relativa portable y la bóveda cifrada se mantiene compacta.",
+    f10t: "🧪 Datos e investigación", f10: "Exportación anonimizada de datasets M–D (nubes de coronas de 512 puntos normalizadas, sin metadatos de pacientes), un etiquetador web independiente para anotar STL por lotes y un notebook de Colab para entrenar modelos ONNX MiniPointNetMD.",
     f3t: "🔗 Registro", f3: "Alineación Kabsch + ICP recortado de escaneos, con mapas de calor de distancias en milímetros (0&nbsp;mm azul → rojo máximo), incluida la comparación entre fechas de una misma arcada (Antes vs Después).",
     f4t: "👑 Segmentación de coronas y simulador", f4: "iMeshSegNet ONNX local (17 clases FDI) con pincel de corrección FDI, más un simulador de resultados en sillón — formas de arco Ovoide, Cuadrada o Triangular con calce opcional de plantillas 3D de corona+raíz (atlas CC-BY de la Universidad de Dundee) — que anima Antes (0%) ↔ Después (100%).",
     f5t: "🩻 Cefalometría 2D", f5: "Visor en memoria para cefalogramas laterales, panorámicas y radiografías PA. Paneles Steiner, Ricketts, Björk–Jarabak y palatino/tejidos blandos con normas chileno-latinas (Wang et al. 2023) junto a las clásicas. Trazado automático CEPHA29 opcional en 1 clic. Exportación Markdown y PDF.",
     f6t: "📸 Fotografía clínica", f6: "Montaje ortodóncico en cruz de 9 vistas (4 extraorales + 5 intraorales), soporte HEIC, edición no destructiva, visor de pantalla completa, IA local opcional (YuNet + CLIP) para nivelar la línea de ojos y clasificar vistas, y exportación del montaje en PNG.",
     f7t: "🔐 Bóveda de pacientes cifrada", f7: "Bóveda de conocimiento cero: registros SQLite y archivos cifrados por paciente, clave de recuperación (OC-XXXX-…) para una segunda máquina, y exportación/importación portable <code>.orthovault</code> entre macOS, Windows y Linux.",
     f8t: "🖨️ Bases de modelos", f8: "Bases de modelos imprimibles en 3D tipo Herradura y de Estudio, herméticas (sólidas o huecas, para ahorrar resina), con texto en relieve: listas para imprimir.",
-    start_h: "Cómo empezar", start_sub: "La v0.1.6-preview es de código disponible: compilar desde el código evita las advertencias de Gatekeeper / SmartScreen que gatillan los binarios sin firmar. Probado activamente en macOS (Apple Silicon, Metal); las compilaciones de Windows y Linux se verifican en la CI de GitHub Actions. Usa la toolchain de Rust fijada (1.101.0, seleccionada automáticamente vía <code>rust-toolchain.toml</code>).",
+    start_one: "Un solo comando instala todo — Rust, dependencias, la compilación release y el acceso nativo a la app — y las actualizaciones posteriores son 1 clic dentro de la app con el botón «Actualizar»:",
+    start_h: "Cómo empezar", start_sub: "La v0.1.7-preview es de código disponible: compilar desde el código evita las advertencias de Gatekeeper / SmartScreen que gatillan los binarios sin firmar. Probado activamente en macOS (Apple Silicon, Metal); las compilaciones de Windows y Linux se verifican en la CI de GitHub Actions. Usa la toolchain de Rust fijada (1.101.0, seleccionada automáticamente vía <code>rust-toolchain.toml</code>).",
     start_ai: "¿Sin terminal? El prompt de <a href=\"https://github.com/DrParraLabs/OrthoCraft#quick-install-with-ai-recommended-for-non-developers\">instalación rápida con IA</a> del README permite que un asistente de código con IA (OpenCode, Claude Code, Codex, Antigravity, Cursor) instale OrthoCraft como una app normal, con instrucciones por sistema operativo (macOS, Windows y Linux), y las actualizaciones posteriores se instalan desde la propia app con el botón «Actualizar».",
     models_h: "Modelos de IA opcionales", models_sub: "Ningún peso de modelo viene incluido. Los modelos se descargan a petición, se guardan localmente en la carpeta de datos de tu sistema operativo, corren por completo en tu máquina y se atribuyen a sus creadores.",
     th_module: "Módulo", th_model: "Modelo", th_format: "Formato", th_license: "Licencia",
